@@ -69,6 +69,11 @@ class AnswerEvaluator:
     ]
 
     def __init__(self, prompt_path: str = "prompts/evaluation_prompt.txt"):
+        base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        if not os.path.isabs(prompt_path):
+            alt_path = os.path.join(base_dir, prompt_path)
+            if not os.path.exists(prompt_path) and os.path.exists(alt_path):
+                prompt_path = alt_path
         self.prompt_path = prompt_path
         self.prompt_template = self._load_prompt_template()
 

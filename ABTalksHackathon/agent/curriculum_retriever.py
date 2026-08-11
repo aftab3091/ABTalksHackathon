@@ -31,6 +31,16 @@ class CurriculumRetriever:
         curriculum_path: str = "data/curriculum.json",
         candidates_path: str = "data/candidates.json"
     ):
+        base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        if not os.path.isabs(curriculum_path):
+            alt_path = os.path.join(base_dir, curriculum_path)
+            if not os.path.exists(curriculum_path) and os.path.exists(alt_path):
+                curriculum_path = alt_path
+        if not os.path.isabs(candidates_path):
+            alt_path = os.path.join(base_dir, candidates_path)
+            if not os.path.exists(candidates_path) and os.path.exists(alt_path):
+                candidates_path = alt_path
+
         self.curriculum_path = curriculum_path
         self.candidates_path = candidates_path
         self.curriculum_data: Dict[str, Any] = {}
