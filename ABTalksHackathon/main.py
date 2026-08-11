@@ -65,6 +65,15 @@ app.add_middleware(
 
 # Mount Static Files for Dashboard
 static_dir = os.path.join(os.path.dirname(__file__), "static")
+if not os.path.exists(static_dir):
+    alt_static = os.path.join(os.path.dirname(os.path.dirname(__file__)), "ABTalksHackathon", "static")
+    if os.path.exists(alt_static):
+        static_dir = alt_static
+    elif os.path.exists(os.path.join(os.getcwd(), "ABTalksHackathon", "static")):
+        static_dir = os.path.join(os.getcwd(), "ABTalksHackathon", "static")
+    elif os.path.exists(os.path.join(os.getcwd(), "static")):
+        static_dir = os.path.join(os.getcwd(), "static")
+
 if os.path.exists(static_dir):
     app.mount("/static", StaticFiles(directory=static_dir), name="static")
 
